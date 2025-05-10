@@ -7,7 +7,7 @@
   "license": "MIT",
   "name": "@abandonware/noble",
   "description": "A Node.js BLE (Bluetooth Low Energy) central library.",
-  "version": "1.9.2-25",
+  "version": "1.9.2-26",
   "repository": {
     "type": "git",
     "url": "https://github.com/abandonware/noble.git"
@@ -16,10 +16,10 @@
     "url": "https://github.com/abandonware/noble/issues"
   },
   "keywords": [
-    "bluetooth",
+    "Bluetooth",
     "BLE",
-    "bluetooth low energy",
-    "bluetooth smart",
+    "Bluetooth Low Energy",
+    "Bluetooth smart",
     "central"
   ],
   "main": "./index.js",

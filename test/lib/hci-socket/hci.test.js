@@ -1068,7 +1068,7 @@ describe('hci-socket hci', () => {
       const callback = sinon.spy();
 
       hci.on('stateChange', callback);
-      hci.onSocketError({ });
+      hci.onSocketError({});
 
       assert.notCalled(callback);
     });
