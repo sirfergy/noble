@@ -4,7 +4,7 @@ name: fediverse-action
 on: [push]
 jobs:
   post:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, linux-container, ubuntu24]
     steps:
       - uses: actions/checkout@v3
       - id: log

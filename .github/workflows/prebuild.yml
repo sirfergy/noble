@@ -21,10 +21,11 @@ jobs:
             node: x64
           - name: linux
             os: ubuntu-latest
+            runner: [self-hosted, Linux, X64, linux-container, ubuntu24]
           - name: win32
             os: windows-latest
     name: Build ${{ matrix.name }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.runner || matrix.os }}
     steps:
       - if: matrix.node
         uses: actions/setup-node@v4
@@ -54,7 +55,7 @@ jobs:
   release:
     needs: prebuild
     name: Release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, linux-vm, ubuntu24]
     if: startsWith(github.ref, 'refs/tags/')
     steps:
       - uses: actions/checkout@v3
