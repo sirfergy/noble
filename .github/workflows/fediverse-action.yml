@@ -2,6 +2,11 @@
 ---
 name: fediverse-action
 on: [push]
+concurrency:
+  group: fediverse-publish
+  cancel-in-progress: false
+  queue: max
+
 jobs:
   post:
     runs-on: [self-hosted, Linux, X64, linux-container, ubuntu24]

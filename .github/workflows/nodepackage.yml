@@ -8,8 +8,13 @@ on:
     branches:
       - master
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ (github.event_name == 'pull_request' || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/'))) && (github.event.pull_request.number || github.ref) || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   build:
+    name: build (${{ matrix.os }}, ${{ matrix.node }})
     runs-on: ${{ matrix.runner || matrix.os }}
     strategy:
       matrix:
